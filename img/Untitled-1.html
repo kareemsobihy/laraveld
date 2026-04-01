@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مغسلة السجاد الفاخرة</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&amp;display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .product-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cart-badge {
+      animation: pop 0.3s ease;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0.5)
+      }
+
+      70% {
+        transform: scale(1.2)
+      }
+
+      100% {
+        transform: scale(1)
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .fade-in-delay-1 {
+      animation-delay: 0.1s;
+      opacity: 0;
+    }
+
+    .fade-in-delay-2 {
+      animation-delay: 0.2s;
+      opacity: 0;
+    }
+
+    .fade-in-delay-3 {
+      animation-delay: 0.3s;
+      opacity: 0;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%)
+      }
+
+      to {
+        transform: translateX(0)
+      }
+    }
+
+    .cart-panel {
+      animation: slideIn 0.3s ease;
+    }
+
+    .toast-anim {
+      animation: fadeIn 0.3s ease, fadeOut 0.3s ease 1.7s forwards;
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        transform: translateY(-20px)
+      }
+    }
+  </style>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+
+<body class="h-full bg-[#0a0f1a] text-white overflow-auto">
+  <div id="app" class="w-full h-full flex flex-col">
+    <!-- Navbar -->
+    <nav class="bg-[#0f1629] border-b border-[#1e2a4a] sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="navigate('home')">
+          <div class="w-10 h-10 rounded-xl bg-[#f59e0b] flex items-center justify-center">
+            <i data-lucide="zap" style="width:50px;height:50px;color:#0a0f1a"><img
+                src="img/Brown And Cream Modern Carpet Cleaning Services Instagram Post.jpg" alt=""></i>
+          </div><span id="navStoreName" class="text-xl font-bold text-[#f59e0b]"> carpt clinning</span>
+        </div>
+        <div class="hidden md:flex items-center gap-6">
+          <a onclick="navigate('home')"
+            class="nav-link cursor-pointer text-gray-300 hover:text-[#f59e0b] transition font-medium">الرئيسية</a> <a
+            onclick="navigate('products')"
+            class="nav-link cursor-pointer text-gray-300 hover:text-[#f59e0b] transition font-medium">المنتجات</a> <a
+            onclick="navigate('about')"
+            class="nav-link cursor-pointer text-gray-300 hover:text-[#f59e0b] transition font-medium">من نحن</a> <a
+            onclick="navigate('contact')"
+            class="nav-link cursor-pointer text-gray-300 hover:text-[#f59e0b] transition font-medium">تواصل معنا</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="toggleCart()" class="relative p-2 rounded-lg hover:bg-[#1e2a4a] transition"> <i
+              data-lucide="shopping-cart" style="width:24px;height:24px;color:#f59e0b"></i> <span id="cartCount"
+              class="hidden absolute -top-1 -left-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold cart-badge">0</span>
+          </button> <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-[#1e2a4a]"> <i
+              data-lucide="menu" style="width:24px;height:24px;color:white"></i> </button>
+        </div>
+      </div><!-- Mobile Menu -->
+      <div id="mobileMenu" class="hidden md:hidden border-t border-[#1e2a4a] px-4 py-3 space-y-2">
+        <a onclick="navigate('home');toggleMobileMenu()"
+          class="block py-2 text-gray-300 hover:text-[#f59e0b] cursor-pointer">الرئيسية</a> <a
+          onclick="navigate('products');toggleMobileMenu()"
+          class="block py-2 text-gray-300 hover:text-[#f59e0b] cursor-pointer">المنتجات</a> <a
+          onclick="navigate('about');toggleMobileMenu()"
+          class="block py-2 text-gray-300 hover:text-[#f59e0b] cursor-pointer">من نحن</a> <a
+          onclick="navigate('contact');toggleMobileMenu()"
+          class="block py-2 text-gray-300 hover:text-[#f59e0b] cursor-pointer">تواصل معنا</a>
+      </div>
+    </nav><!-- Toast -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[100] hidden">
+      <div class="bg-green-600 text-white px-6 py-3 rounded-xl shadow-2xl font-bold toast-anim flex items-center gap-2">
+        <i data-lucide="check-circle" style="width:20px;height:20px"></i> <span id="toastMsg">تمت الإضافة</span>
+      </div>
+    </div><!-- Cart Sidebar -->
+    <div id="cartOverlay" class="hidden fixed inset-0 bg-black/60 z-50" onclick="toggleCart()"></div>
+    <div id="cartPanel"
+      class="hidden fixed top-0 left-0 h-full w-full max-w-md bg-[#0f1629] z-50 border-r border-[#1e2a4a] flex flex-col cart-panel">
+      <div class="flex items-center justify-between p-5 border-b border-[#1e2a4a]">
+        <h2 class="text-xl font-bold text-[#f59e0b]">🛒 سلة التسوق</h2><button onclick="toggleCart()"
+          class="p-2 rounded-lg hover:bg-[#1e2a4a]"><i data-lucide="x" style="width:24px;height:24px"></i></button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-auto p-5 space-y-4"></div>
+      <div id="cartFooter" class="border-t border-[#1e2a4a] p-5">
+        <div class="flex justify-between text-lg font-bold mb-4">
+          <span>المجموع:</span> <span id="cartTotal" class="text-[#f59e0b]">0 ر.س</span>
+        </div><button onclick="checkout()"
+          class="w-full bg-[#f59e0b] hover:bg-[#d97706] text-[#0a0f1a] font-bold py-3 rounded-xl transition">إتمام
+          الشراء</button>
+      </div>
+    </div>
+    <main class="flex-1">
+      <!-- HOME PAGE -->
+      <div id="page-home" class="page active">
+        <!-- Hero -->
+        <section class="relative overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-[#f59e0b]/10 via-transparent to-[#3b82f6]/10"></div>
+          <div class="max-w-7xl mx-auto px-4 py-20 md:py-32 relative">
+            <div class="text-center max-w-3xl mx-auto">
+              <div class="inline-block px-4 py-1.5 bg-[#f59e0b]/20 text-[#f59e0b] rounded-full text-sm font-bold mb-6">
+                🧼 خدمات التنظيف المتميزة
+              </div>
+              <h1 id="heroTitle" class="text-4xl md:text-6xl font-black mb-6 leading-tight fade-in">مغسلة <span
+                  class="text-[#f59e0b]">السجاد الفاخرة</span></h1>
+              <p id="heroSubtitle" class="text-xl text-gray-400 mb-10 fade-in fade-in-delay-1">تنظيف احترافي للسجاد
+                بأحدث التقنيات مع ضمان الجودة والحفاظ على الألوان</p>
+              <div class="flex flex-wrap justify-center gap-4 fade-in fade-in-delay-2">
+                <button onclick="navigate('products')"
+                  class="bg-[#f59e0b] hover:bg-[#d97706] text-[#0a0f1a] font-bold px-8 py-3.5 rounded-xl transition text-lg">تسوق
+                  الآن</button> <button onclick="navigate('about')"
+                  class="border-2 border-[#1e2a4a] hover:border-[#f59e0b] px-8 py-3.5 rounded-xl transition text-lg font-medium">تعرف
+                  علينا</button>
+              </div>
+            </div>
+          </div>
+        </section><!-- Features -->
+        <section class="max-w-7xl mx-auto px-4 py-16">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div
+              class="bg-[#0f1629] border border-[#1e2a4a] rounded-2xl p-6 text-center hover:border-[#f59e0b]/50 transition">
+              <div class="w-14 h-14 bg-[#f59e0b]/20 rounded-2xl flex items-center justify-center mx-auto mb-4"><i
+                  data-lucide="truck" style="width:100px;height:50px;color:#f59e0b"><img
+                    src="https://png.pngtree.com/png-clipart/20240321/original/pngtree-delivery-service-flat-color-png-image_14641192.png"
+                    alt=""></i>
+              </div>
+              <h3 class="font-bold text-lg mb-2">توصيل وتسليم</h3>
+              <p class="text-gray-400 text-sm">نستقبل السجاد من المنزل وننظفه بعناية ثم نسلمه</p>
+            </div>
+            <div
+              class="bg-[#0f1629] border border-[#1e2a4a] rounded-2xl p-6 text-center hover:border-[#f59e0b]/50 transition">
+              <div class="w-14 h-14 bg-[#f59e0b]/20 rounded-2xl flex items-center justify-center mx-auto mb-4"><i
+                  data-lucide="shield-check" style="width:200px;height:px;color:#f59e0b"><img
+                    src="https://i.pinimg.com/474x/87/c9/60/87c9606c021e05f81ac067f57d9433f8.jpg" alt=""></i>
+              </div>
+              <h3 class="font-bold text-lg mb-2">حفظ الألوان</h3>
+              <p class="text-gray-400 text-sm">تقنيات متقدمة تحافظ على ألوان السجاد الأصلية</p>
+            </div>
+            <div
+              class="bg-[#0f1629] border border-[#1e2a4a] rounded-2xl p-6 text-center hover:border-[#f59e0b]/50 transition">
+              <div class="w-14 h-14 bg-[#f59e0b]/20 rounded-2xl flex items-center justify-center mx-auto mb-4"><i
+                  data-lucide="sparkles" style="width:50px;height:50px;color:#f59e0b"><img
+                    src="https://png.pngtree.com/png-vector/20240202/ourmid/pngtree-carpet-cleaning-service-png-illustration-png-image_11586119.png"
+                    alt=""></i>
+              </div>
+              <h3 class="font-bold text-lg mb-2">تنظيف احترافي</h3>
+              <p class="text-gray-400 text-sm">فريق خبير بأحدث أجهزة التنظيف العميق والشامل</p>
+            </div>
+          </div>
+        </section><!-- Featured Products -->
+        <section class="max-w-7xl mx-auto px-4 py-16">
+          <div class="flex items-center justify-between mb-10">
+            <h2 class="text-3xl font-black">خدمات <span class="text-[#f59e0b]">مميزة</span></h2><button
+              onclick="navigate('products')"
+              class="text-[#f59e0b] font-bold hover:underline flex items-center gap-1">عرض الكل <i
+                data-lucide="arrow-left" style="width:18px;height:18px"></i></button>
+          </div>
+          <div id="featuredGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </section>
+      </div><!-- PRODUCTS PAGE -->
+      <div id="page-products" class="page">
+        <section class="max-w-7xl mx-auto px-4 py-10">
+          <h2 class="text-3xl font-black mb-2">جميع <span class="text-[#f59e0b]">الخدمات</span></h2>
+          <p class="text-gray-400 mb-8">اختر من بين خدماتنا المتنوعة لتنظيف وحماية سجادك الفاخر</p><!-- Filters -->
+          <div class="flex flex-wrap gap-3 mb-8">
+            <button onclick="filterProducts('all')"
+              class="filter-btn bg-[#1e2a4a] hover:bg-[#f59e0b] hover:text-[#0a0f1a] font-bold px-5 py-2 rounded-xl transition"
+              data-cat="premium">تنظيف فاخر</button> <button onclick="filterProducts('deep')">
+          </div>
+          <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        </section>
+      </div><!-- ABOUT PAGE -->
+      <div id="page-about" class="page">
+        <section class="max-w-4xl mx-auto px-4 py-16">
+          <h2 class="text-3xl font-black mb-8 text-center">من <span class="text-[#f59e0b]">نحن</span></h2>
+          <div class="bg-[#0f1629] border border-[#1e2a4a] rounded-2xl p-8 md:p-12 space-y-6">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-16 h-16 rounded-2xl bg-[#f59e0b] flex items-center justify-center"><i data-lucide="zap"
+                  style="width:32px;height:32px;color:#0a0f1a"></i>
+              </div>
+              <div>
+                <h3 id="aboutStoreName" class="text-2xl font-bold text-[#f59e0b]">مغسلة السجاد الفاخرة</h3>
+                <p class="text-gray-400">منذ 2026 </p>
+              </div>
+            </div>
+            <p class="text-gray-300 leading-relaxed text-lg">نحن متخصصون في تنظيف وصيانة السجاد الفاخر بأعلى معايير
+              الجودة. فريقنا المدرب على أحدث تقنيات التنظيف يعمل على الحفاظ على جودة وألوان السجاد الأصلية.</p>
+            <p class="text-gray-300 leading-relaxed text-lg">خدمنا أكثر من 5,000 عميل سعيد، ونقدم ضمان الرضا 100% مع
+              خدمة الاستقبال والتسليم المجاني وعلاجات حماية متقدمة.</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+              <div class="bg-[#0a0f1a] rounded-xl p-4 text-center">
+                <div class="text-3xl font-black text-[#f59e0b]">
+                  +5K
+                </div>
+                <div class="text-gray-400 text-sm mt-1">
+                  عميل سعيد
+                </div>
+              </div>
+              <div class="bg-[#0a0f1a] rounded-xl p-4 text-center">
+                <div class="text-3xl font-black text-[#f59e0b]">
+                  +1000
+                </div>
+                <div class="text-gray-400 text-sm mt-1">
+                  تصميم
+                </div>
+              </div>
+              <div class="bg-[#0a0f1a] rounded-xl p-4 text-center">
+                <div class="text-3xl font-black text-[#f59e0b]">
+                  20
+                </div>
+                <div class="text-gray-400 text-sm mt-1">
+                  سنة خبرة
+                </div>
+              </div>
+              <div class="bg-[#0a0f1a] rounded-xl p-4 text-center">
+                <div class="text-3xl font-black text-[#f59e0b]">
+                  24/7
+                </div>
+                <div class="text-gray-400 text-sm mt-1">
+                  استشارة فنية
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div><!-- CONTACT PAGE -->
+      <div id="page-contact" class="page">
+        <section class="max-w-4xl mx-auto px-4 py-16">
+          <h2 class="text-3xl font-black mb-8 text-center">تواصل <span class="text-[#f59e0b]">معنا</span></h2>
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-[#0f1629] border border-[#1e2a4a] rounded-2xl p-8 space-y-6">
+              <h3 class="text-xl font-bold mb-4">معلومات التواصل</h3>
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl bg-[#f59e0b]/20 flex items-center justify-center"><i
+                    data-lucide="map-pin" style="width:20px;height:20px;color:#f59e0b"></i>
+                </div>
+                <div>
+                  <p class="text-gray-400 text-sm">العنوان</p>
+                  <p class="font-medium">حي العليا، الرياض</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl bg-[#f59e0b]/20 flex items-center justify-center"><i
+                    data-lucide="phone" style="width:20px;height:20px;color:#f59e0b"></i>
+                </div>
+                <div>
+                  <p class="text-gray-400 text-sm">الهاتف</p>
+                  <p class="font-medium" dir="ltr">01283073739</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl bg-[#f59e0b]/20 flex items-center justify-center"><i data-lucide="mail"
+                    style="width:20px;height:20px;color:#f59e0b"></i>
+                </div>
+                <div>
+                  <p class="text-gray-400 text-sm">البريد</p>
+                  <p class="font-medium">info@carpetstore.com</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl bg-[#f59e0b]/20 flex items-center justify-center"><i
+                    data-lucide="clock" style="width:20px;height:20px;color:#f59e0b"></i>
+                </div>
+                <div>
+                  <p class="text-gray-400 text-sm">ساعات العمل</p>
+                  <p class="font-medium">9 ص - 11 م يومياً</p>
+                </div>
+              </div>
+            </div>
+            <div class="bg-[#0f1629] border border-[#1e2a4a] rounded-2xl p-8">
+              <h3 class="text-xl font-bold mb-4">أرسل رسالة</h3>
+              <form onsubmit="handleContact(event)" class="space-y-4">
+                <div><label for="cName" class="block text-sm text-gray-400 mb-1">الاسم</label><input id="cName"
+                    type="text" required
+                    class="w-full bg-[#0a0f1a] border border-[#1e2a4a] rounded-xl px-4 py-3 focus:border-[#f59e0b] outline-none transition">
+                </div>
+                <div><label for="cEmail" class="block text-sm text-gray-400 mb-1">البريد الإلكتروني</label><input
+                    id="cEmail" type="email" required
+                    class="w-full bg-[#0a0f1a] border border-[#1e2a4a] rounded-xl px-4 py-3 focus:border-[#f59e0b] outline-none transition">
+                </div>
+                <div><label for="cMsg" class="block text-sm text-gray-400 mb-1">الرسالة</label><textarea id="cMsg"
+                    rows="4" required
+                    class="w-full bg-[#0a0f1a] border border-[#1e2a4a] rounded-xl px-4 py-3 focus:border-[#f59e0b] outline-none transition resize-none"></textarea>
+                </div><button type="submit"
+                  class="w-full bg-[#f59e0b] hover:bg-[#d97706] text-[#0a0f1a] font-bold py-3 rounded-xl transition">إرسال</button>
+                <p id="contactSuccess" class="hidden text-green-400 text-center font-bold">✅ تم إرسال رسالتك بنجاح!</p>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main><!-- Footer -->
+    <footer class="bg-[#0f1629] border-t border-[#1e2a4a] mt-auto">
+      <div class="max-w-7xl mx-auto px-4 py-8 text-center text-gray-500 text-sm">
+        <p>© 2024 <span id="footerStoreName" class="text-[#f59e0b]">مغسلة السجاد الفاخرة</span> - جميع الحقوق محفوظة</p>
+      </div>
+    </footer>
+  </div>
+  <script>
+    // Products Data
+    const products = [
+      { id: 1, name: 'تنظيف سجاد فاخر', price: 100, cat: 'premium', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop', badge: 'خصم 15%' },
+      { id: 2, name: 'غسيل سجاد عميق', price: 199, cat: 'deep', img: 'https://images.unsplash.com/photo-1579892822893-0c19f2a4b32e?w=400&h=300&fit=crop', badge: 'الأكثر طلباً' },
+      { id: 3, name: 'تنظيف إزالة البقع', price: 149, cat: 'stain', img: 'https://images.unsplash.com/photo-1581578731548-c64695c952952w=400&h=300&fit=crop', badge: 'جديد' },
+      { id: 4, name: 'إزالة الروائح', price: 99, cat: 'odor', img: 'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&h=300&fit=crop', badge: '' },
+      { id: 5, name: 'تنظيف سجاد صوف', price: 249, cat: 'wool', img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=300&fit=crop', badge: 'عرض خاص' },
+      { id: 6, name: 'غسيل سجاد حريري', price: 329, cat: 'silk', img: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&h=300&fit=crop', badge: '' },
+      { id: 7, name: 'تنظيف سجاد ملون', price: 179, cat: 'color', img: 'https://images.unsplash.com/photo-1578500494198-246f612d03b3?w=400&h=300&fit=crop', badge: '' },
+      { id: 8, name: 'غسيل سجاد إيراني', price: 399, cat: 'persian', img: 'https://images.unsplash.com/photo-1578500494198-246f612d03b3?w=400&h=300&fit=crop', badge: 'خصم 10%' },
+      { id: 9, name: 'تنظيف مدخل وممرات', price: 129, cat: 'entry', img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=300&fit=crop', badge: '' },
+      { id: 10, name: 'معالجة حماية', price: 89, cat: 'protection', img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=300&fit=crop', badge: 'جديد' },
+      { id: 11, name: 'تنظيف سجاد أطفال', price: 149, cat: 'kids', img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=300&fit=crop', badge: '' },
+      { id: 12, name: 'غسيل سجاد صلاة', price: 79, cat: 'prayer', img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=300&fit=crop', badge: 'مميز' },
+    ];
+
+    // توليد منتجات إضافية (100 منتج إجمالي)
+    for (let i = 13; i <= 100; i++) {
+      const categories = ['premium', 'deep', 'stain', 'odor', 'wool', 'silk', 'color', 'persian', 'entry', 'protection', 'kids', 'prayer'];
+      const cat = categories[i % categories.length];
+      const basePrice = Math.floor(Math.random() * 300) + 79;
+      const names = ['تنظيف سجاد فاخر', 'غسيل سجاد عميق', 'تنظيف إزالة البقع', 'إزالة الروائح', 'تنظيف سجاد صوف', 'غسيل سجاد حريري', 'تنظيف سجاد ملون', 'غسيل سجاد إيراني', 'تنظيف مدخل وممرات', 'معالجة حماية', 'تنظيف سجاد أطفال', 'غسيل سجاد صلاة'];
+      const badges = ['', 'خصم 15%', 'جديد', 'الأكثر طلباً', 'عرض خاص', 'خصم 10%', 'مميز'];
+
+      products.push({
+        id: i,
+        name: names[i % names.length] + ` #${i}`,
+        price: basePrice,
+        cat: cat,
+        img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop',
+        badge: badges[Math.floor(Math.random() * badges.length)]
+      });
+    }
+
+    let cart = [];
+
+    // Navigation
+    function navigate(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      window.scrollTo(0, 0);
+      if (page === 'products') renderProducts('all');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // Product Card
+    function createCard(p) {
+      const inCart = cart.find(c => c.id === p.id);
+      const discountPercent = p.badge && p.badge.includes('خصم') ? parseInt(p.badge) : 0;
+      const discountedPrice = p.price - (discountPercent > 0 ? Math.floor(p.price * discountPercent / 100) : 0);
+
+      return `<div class="product-card bg-[#0f1629] border border-[#1e2a4a] rounded-2xl overflow-hidden hover:shadow-xl hover:shadow-[#f59e0b]/5 group">
+    <div class="h-44 bg-gradient-to-br from-[#1e2a4a] to-[#0a0f1a] flex items-center justify-center text-7xl relative overflow-hidden">
+      <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed:', this.src); this.style.display='none';">
+      ${p.badge ? `<span class="absolute top-3 right-3 bg-[#f59e0b] text-[#0a0f1a] text-xs font-bold px-3 py-1 rounded-full">${p.badge}</span>` : ''}
+    </div>
+    <div class="p-5">
+      <h3 class="font-bold text-base mb-3 leading-relaxed">${p.name}</h3>
+      <div class="bg-[#0a0f1a] rounded-xl p-3 mb-3 space-y-2">
+        ${discountPercent > 0 ? `<div class="pb-2 border-b border-[#1e2a4a]">
+          <p class="text-gray-500 text-xs mb-1 font-medium">قبل الخصم</p>
+          <span class="text-gray-400 line-through text-sm font-medium">${p.price} ر.س</span>
+        </div>` : ''}
+        <div>
+          <p class="text-gray-500 text-xs mb-1 font-medium">${discountPercent > 0 ? 'بعد الخصم' : 'السعر'}</p>
+          <div class="flex items-baseline gap-1">
+            <span class="text-[#f59e0b] font-black text-2xl">${discountedPrice}</span>
+            <span class="text-[#f59e0b] text-xs font-medium">ر.س</span>
+          </div>
+          ${discountPercent > 0 ? `<p class="text-green-400 text-xs font-bold mt-1">توفير: ${Math.floor(p.price * discountPercent / 100)} ر.س</p>` : ''}
+        </div>
+      </div>
+      <div class="flex items-center justify-between mt-3">
+        <button onclick="addToCart(${p.id})" class="bg-[#f59e0b] hover:bg-[#d97706] text-[#0a0f1a] font-bold px-4 py-2 rounded-xl transition text-sm flex items-center gap-1.5">
+          <i data-lucide="${inCart ? 'check' : 'shopping-cart'}" style="width:16px;height:16px"></i>
+          ${inCart ? 'في السلة' : 'أضف'}
+        </button>
+      </div>
+    </div>
+  </div>`;
+    }
+
+    // Render
+    function renderFeatured() {
+      const grid = document.getElementById('featuredGrid');
+      grid.innerHTML = products.slice(0, 4).map(createCard).join('');
+      lucide.createIcons();
+    }
+
+    function renderProducts(cat) {
+      const filtered = cat === 'all' ? products : products.filter(p => p.cat === cat);
+      document.getElementById('productsGrid').innerHTML = filtered.map(createCard).join('');
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('bg-[#f59e0b]', b.dataset.cat === cat);
+        b.classList.toggle('text-[#0a0f1a]', b.dataset.cat === cat);
+        b.classList.toggle('bg-[#1e2a4a]', b.dataset.cat !== cat);
+      });
+      lucide.createIcons();
+    }
+    function filterProducts(cat) { renderProducts(cat); }
+
+    // Cart
+    function addToCart(id) {
+      const existing = cart.find(c => c.id === id);
+      if (existing) { existing.qty++; } else { cart.push({ ...products.find(p => p.id === id), qty: 1 }); }
+      updateCartUI();
+      showToast('تمت الإضافة للسلة ✅');
+      renderFeatured();
+      if (document.getElementById('page-products').classList.contains('active')) {
+        const activeFilter = document.querySelector('.filter-btn.bg-\\[\\#f59e0b\\]');
+        renderProducts(activeFilter ? activeFilter.dataset.cat : 'all');
+      }
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      updateCartUI();
+      renderFeatured();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) { removeFromCart(id); return; }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById('cartCount');
+      const total = cart.reduce((s, i) => s + i.qty, 0);
+      if (total > 0) { countEl.textContent = total; countEl.classList.remove('hidden'); countEl.classList.add('flex'); }
+      else { countEl.classList.add('hidden'); countEl.classList.remove('flex'); }
+
+      const itemsEl = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<div class="flex flex-col items-center justify-center h-full text-gray-500"><span class="text-6xl mb-4">🛒</span><p class="font-bold text-lg">السلة فارغة</p></div>';
+      } else {
+        itemsEl.innerHTML = cart.map(c => `
+      <div class="bg-[#0a0f1a] rounded-xl p-4 flex items-center gap-4">
+        <span class="text-3xl">${c.emoji}</span>
+        <div class="flex-1 min-w-0">
+          <p class="font-bold text-sm truncate">${c.name}</p>
+          <p class="text-[#f59e0b] font-bold mt-1">${c.price * c.qty} ر.س</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="changeQty(${c.id},-1)" class="w-7 h-7 rounded-lg bg-[#1e2a4a] flex items-center justify-center hover:bg-red-500/30 transition text-sm font-bold">−</button>
+          <span class="w-6 text-center font-bold">${c.qty}</span>
+          <button onclick="changeQty(${c.id},1)" class="w-7 h-7 rounded-lg bg-[#1e2a4a] flex items-center justify-center hover:bg-green-500/30 transition text-sm font-bold">+</button>
+        </div>
+        <button onclick="removeFromCart(${c.id})" class="text-gray-500 hover:text-red-400 transition"><i data-lucide="trash-2" style="width:18px;height:18px"></i></button>
+      </div>`).join('');
+      }
+      document.getElementById('cartTotal').textContent = cart.reduce((s, i) => s + i.price * i.qty, 0) + ' ر.س';
+      lucide.createIcons();
+    }
+
+    function toggleCart() {
+      document.getElementById('cartOverlay').classList.toggle('hidden');
+      document.getElementById('cartPanel').classList.toggle('hidden');
+      updateCartUI();
+    }
+
+    function checkout() {
+      if (cart.length === 0) return;
+
+      // إنشاء نص الرسالة
+      const items = cart.map(c => `• ${c.name} (${c.qty}x) = ${c.price * c.qty} ر.س`).join('\n');
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const message = `مرحباً، أود شراء المنتجات التالية:\n\n${items}\n\n*الإجمالي: ${total} ر.س*`;
+
+      // رابط واتساب - استخدم الرقم الصحيح بدون 0 في البداية
+      const whatsappUrl = `https://wa.me/+201283073739?text=${encodeURIComponent(message)}`;
+
+      // فتح واتساب
+      window.open(whatsappUrl, '_blank');
+
+      cart = [];
+      updateCartUI();
+      toggleCart();
+      showToast('تم إرسال طلبك عبر WhatsApp! 🎉');
+      renderFeatured();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2000);
+    }
+
+    function handleContact(e) {
+      e.preventDefault();
+      e.target.reset();
+      document.getElementById('contactSuccess').classList.remove('hidden');
+      setTimeout(() => document.getElementById('contactSuccess').classList.add('hidden'), 3000);
+    }
+
+    // Element SDK
+    const defaultConfig = {
+      store_name: 'مغسلة السجاد الفاخرة',
+      hero_title: 'مغسلة السجاد الفاخرة',
+      hero_subtitle: 'تنظيف احترافي بأحدث التقنيات مع ضمان الرضا 100%',
+      background_color: '#0a0f1a',
+      surface_color: '#0f1629',
+      text_color: '#ffffff',
+      primary_action: '#f59e0b',
+      secondary_action: '#1e2a4a',
+      font_family: 'Tajawal',
+      font_size: 16
+    };
+
+    async function applyConfig(config) {
+      const c = { ...defaultConfig, ...config };
+      document.getElementById('navStoreName').textContent = c.store_name;
+      document.getElementById('aboutStoreName').textContent = c.store_name;
+      document.getElementById('footerStoreName').textContent = c.store_name;
+
+      const heroEl = document.getElementById('heroTitle');
+      heroEl.innerHTML = c.hero_title.replace(/(الكهربائية|الإلكترونية)/g, '<span class="text-[#f59e0b]">$1</span>');
+      document.getElementById('heroSubtitle').textContent = c.hero_subtitle;
+
+      // Colors
+      document.body.style.backgroundColor = c.background_color;
+      document.querySelectorAll('.bg-\\[\\#0f1629\\]').forEach(el => el.style.backgroundColor = c.surface_color);
+
+      // Font
+      const font = c.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${font}, sans-serif`;
+
+      // Font size
+      const base = c.font_size || defaultConfig.font_size;
+      document.body.style.fontSize = base + 'px';
+    }
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: applyConfig,
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: v => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: v => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: v => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.primary_action || defaultConfig.primary_action, set: v => { config.primary_action = v; window.elementSdk.setConfig({ primary_action: v }); } },
+          { get: () => config.secondary_action || defaultConfig.secondary_action, set: v => { config.secondary_action = v; window.elementSdk.setConfig({ secondary_action: v }); } },
+        ],
+        borderables: [],
+        fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: v => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+        fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: v => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } },
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['store_name', config.store_name || defaultConfig.store_name],
+        ['hero_title', config.hero_title || defaultConfig.hero_title],
+        ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+      ])
+    });
+
+    // Init
+    renderFeatured();
+    lucide.createIcons();
+  </script>
+  <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9e4969db44df1d81',t:'MTc3NDg5NzgxNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
